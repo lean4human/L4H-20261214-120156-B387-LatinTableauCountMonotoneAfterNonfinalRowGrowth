@@ -9,5 +9,38 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-120156-B387-LatinTableauCountMonotoneAfterNonfinalRowGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "721fcc937dd0481560576118ecba8947c775e4641d9d8678f35ca1793e4238a6",
+      "source": {
+        "revision": "daaa5146b1dcebdfd90ccf1aabe05b814a1f1081",
+        "path": "README.md",
+        "sha256": "e3c6b7be536f5bde833b31f84cfaa71ccc04e890c558633c2c7b46b8d96da64e",
+        "authors": [
+          "Spencer Daugherty",
+          "Michaela Fahnestock",
+          "Shawn Huxtable",
+          "Michael Larson",
+          "Nourah Al Munayes",
+          "Storey Peacock"
+        ],
+        "locator": "Section 6, Conjecture 6.1, printed page and PDF page 12.",
+        "prior_credit": "The six authors pose the conjecture and report computational verification through partition size 22. Their Proposition 5.5 proves the top-row case."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\lambda$ and $\\mu$ be wide partitions with the same number $\\ell$ of parts. Suppose there is an index $i$ with $1\\le i<\\ell$ such that $\\lambda_i=\\mu_i+1$ and $\\lambda_j=\\mu_j$ for every $1\\le j\\le\\ell$ with $j\\ne i$. Prove the inequality below.\n\n$$\\operatorname{LT}(\\lambda)\\ge\\operatorname{LT}(\\mu).$$",
+          "title": "Daugherty et al. Conjecture 6.1 on Latin tableau counts after adding a cell to a nonfinal row",
+          "value": "Fixes a precise comparison of the full counts of Latin tableaux on two wide shapes related by a one-cell extension. A proof would transport Latin existence along these extensions."
+        },
+        "zh": {
+          "statement": "设 $\\lambda$ 与 $\\mu$ 是部数同为 $\\ell$ 的宽分拆。设存在下标 $i$ 满足 $1\\le i<\\ell$，且 $\\lambda_i=\\mu_i+1$。对每个满足 $1\\le j\\le\\ell$ 且 $j\\ne i$ 的下标 $j$，均有 $\\lambda_j=\\mu_j$。证明下列不等式。\n\n$$\\operatorname{LT}(\\lambda)\\ge\\operatorname{LT}(\\mu).$$",
+          "title": "Daugherty 等人的非末行添一格拉丁表计数猜想 6.1",
+          "value": "固定了相差一个格子的两个宽形状之间的拉丁表总数比较。若猜想成立，可沿此操作把拉丁表的存在性传递给更大的形状。"
+        }
+      }
+    }
+  }
 }

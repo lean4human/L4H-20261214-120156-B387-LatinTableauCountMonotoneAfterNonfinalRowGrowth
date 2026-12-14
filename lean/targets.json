@@ -12,23 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "721fcc937dd0481560576118ecba8947c775e4641d9d8678f35ca1793e4238a6",
-      "source": {
-        "revision": "daaa5146b1dcebdfd90ccf1aabe05b814a1f1081",
-        "path": "README.md",
-        "sha256": "e3c6b7be536f5bde833b31f84cfaa71ccc04e890c558633c2c7b46b8d96da64e",
-        "authors": [
-          "Spencer Daugherty",
-          "Michaela Fahnestock",
-          "Shawn Huxtable",
-          "Michael Larson",
-          "Nourah Al Munayes",
-          "Storey Peacock"
-        ],
-        "locator": "Section 6, Conjecture 6.1, printed page and PDF page 12.",
-        "prior_credit": "The six authors pose the conjecture and report computational verification through partition size 22. Their Proposition 5.5 proves the top-row case."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\lambda$ and $\\mu$ be wide partitions with the same number $\\ell$ of parts. Suppose there is an index $i$ with $1\\le i<\\ell$ such that $\\lambda_i=\\mu_i+1$ and $\\lambda_j=\\mu_j$ for every $1\\le j\\le\\ell$ with $j\\ne i$. Prove the inequality below.\n\n$$\\operatorname{LT}(\\lambda)\\ge\\operatorname{LT}(\\mu).$$",
@@ -40,7 +23,48 @@
           "title": "Daugherty 等人的非末行添一格拉丁表计数猜想 6.1",
           "value": "固定了相差一个格子的两个宽形状之间的拉丁表总数比较。若猜想成立，可沿此操作把拉丁表的存在性传递给更大的形状。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空形状和单行形状没有满足条件的行号。两行形状仅可选首行，倒数第二行恰好通过界限。空前缀两边都是零，超出子分拆行数的前缀在补零约定下自动满足支配条件。空图形有唯一空填法。",
+        "correspondence": {
+          "conclusion": "较大的宽分拆的拉丁表总数至少为较小者的总数。",
+          "correspondence": "以行号减一得到 Lean 的有限下标，以长度等式把同一排位转入另一形状。等长已由原文的非末行与其余部相等推出。共轭配额结合行内互异，按符号从小到大迫使每行恰好使用从一到该行长度的符号，反向按行求和即恢复共轭配额。Lean 将较小形状的计数放在小于等于号左侧，与题面把较大形状计数放在大于等于号左侧等价。",
+          "definitions": "正部弱递减列表表示分拆，保序子列表表示删行子分拆。支配条件比较行长前缀和与相应列的总格数。固定格上的整数函数须满足行列互异及共轭类型配额，取满足条件的全部函数的基数。",
+          "hypotheses": "两个分拆都宽且等长，所选行存在且后面至少还有一行。较大分拆在这一行恰好多一个格子，所有其他行长度相同。",
+          "reviewer": "site-review-w7xDFzOvgv3kTc2MUZOjmbpurpeXmWsjtsOPKSL0TiE",
+          "scope": "覆盖猜想 6.1 的全部非末行和不加大小限制的定形全计数。论文命题 5.5 已覆盖首行。开放状态以 2026 年 10 月 21 日的首版为界。",
+          "source_statement": "《Counting and Constructing Latin Tableaux》，arXiv:2610.29291v1（2026 年 10 月 21 日）第 6 节猜想 6.1，论文印刷页与 PDF 页均为第 12 页。冻结 README 第 5、7 行写明共同的部数，并展开原文的一基行号范围。 https://arxiv.org/pdf/2610.29291v1#page=12"
+        },
+        "dependencies": "冻结文件只导入 Mathlib，使用 List.Sublist、Fin、Finset、整数和 Nat.card 定义目标。数学对应依托论文第 2 节的分拆和宽性定义、定义 2.5 的共轭型填法及第 4 节的全计数。冻结 Lean 的检查为静态语义和字节核对。",
+        "domains": "形状是有限的正自然数行长列表，行列编号分别由形状长度和对应行长界定。填充值取整数，由逐符号配额限制到从一到最大行长的有限区间。计数为自然数。",
+        "evidence": {
+          "audit_sha256": "4953318bc03a46f5790be31ac746aea576c44b9d87e45b617dfe7b90be8f7f45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ed5f3b46d65830d495cdbe56efd94ef4eddedd4de16b8f0172b1763b909e86f"
+        },
+        "nonvacuity": "较小形状 (3,2,1) 的第二行添一格得到 (3,3,1)。两形状均通过逐个删行子分拆的宽性检查。逐行枚举符号排列并排除同列重复后，分别得到一种和四种合法的固定格填法。该实例满足内行的全部假设。",
+        "preparer": "site-publication-daaa5146b1dcebdfd90ccf1aabe05b814a1f1081",
+        "reviewer": "site-review-w7xDFzOvgv3kTc2MUZOjmbpurpeXmWsjtsOPKSL0TiE",
+        "source_sha256": "e3c6b7be536f5bde833b31f84cfaa71ccc04e890c558633c2c7b46b8d96da64e",
+        "target_digest": "721fcc937dd0481560576118ecba8947c775e4641d9d8678f35ca1793e4238a6"
+      },
+      "source": {
+        "authors": [
+          "Spencer Daugherty",
+          "Michaela Fahnestock",
+          "Shawn Huxtable",
+          "Michael Larson",
+          "Nourah Al Munayes",
+          "Storey Peacock"
+        ],
+        "locator": "Section 6, Conjecture 6.1, printed page and PDF page 12.",
+        "path": "README.md",
+        "prior_credit": "The six authors pose the conjecture and report computational verification through partition size 22. Their Proposition 5.5 proves the top-row case.",
+        "revision": "daaa5146b1dcebdfd90ccf1aabe05b814a1f1081",
+        "sha256": "e3c6b7be536f5bde833b31f84cfaa71ccc04e890c558633c2c7b46b8d96da64e"
+      },
+      "state": "ready",
+      "target_digest": "721fcc937dd0481560576118ecba8947c775e4641d9d8678f35ca1793e4238a6"
     }
   }
 }
